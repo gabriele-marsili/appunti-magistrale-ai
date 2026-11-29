@@ -32,3 +32,6 @@ Una dispensa per lezione, scritta da zero integrando slide e libro (Torralba, Is
 | [L26 · Lab VLM e PEFT](L26-lab-vlm-e-peft.md) | Lab: Vision-Language Models e Parameter-Efficient Fine-Tuning | 3695 |
 | [L27 · Modelli di diffusione](L27-modelli-di-diffusione.md) | Diffusion Models | 6548 |
 | [L28 · Diffusione personalizzata](L28-diffusione-personalizzata.md) | Personalized Diffusion Models | 4113 |
+| [L29 · Vision-Language-Action](L29-vision-language-action.md) | Vision-Language-Action Models | 4703 |
+| [L30 · Dati sintetici e domain adaptation](L30-dati-sintetici-e-domain-adaptation.md) | Synthetic Data and Domain Adaptation | 4181 |
+| [L31 · OOD e open world](L31-ood-e-open-world.md) | OOD Detection and Open World Recognition | 4280 |

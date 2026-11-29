@@ -1,0 +1,89 @@
+<div class="sec" id="l30-libro"><h2>Studia dal libro</h2><span>Il visionbook copre bene la cornice (bias e spostamento di distribuzione, data augmentation e domain randomization, domain adaptation, dati generati, insegnante e studente) e la geometria (rendering, camera, stereo, profondità, flusso); circa 1 ora. I metodi specifici solo dagli articoli</span></div>
+<div class="guide">
+  <div class="card">
+    <h3>Cosa leggere, in ordine</h3>
+    <div class="meta">Torralba, Isola, Freeman, <i>Foundations of Computer Vision</i>, gratis online</div>
+    <ol>
+      <li><a href="https://visionbook.mit.edu/bias_and_shift.html" target="_blank">Cap. 35 Data Bias and Shift</a>, § 35.1–35.4 (l'esempio del colorizzatore, il generalization gap fuori distribuzione, l'esempio giocattolo con due dataset e la tabella 35.1, «Name That Dataset»). Slide 9, 36. Venti minuti.</li>
+      <li><a href="https://visionbook.mit.edu/data_augmentation.html" target="_blank">Cap. 36 Training for Robustness and Generality</a>, § 36.2 (data augmentation, il paragrafo sulla domain randomization, fig. 36.2) e § 36.2.1 (data augmentation con modelli generativi). Slide 23–25. Quindici minuti.</li>
+      <li><a href="https://visionbook.mit.edu/transfer_learning.html" target="_blank">Cap. 37 Transfer Learning and Adaptation</a>, § 37.4 (imparare da un insegnante, distillazione), § 37.6 (domain adaptation, adattare i dati di un dominio perché somiglino all'altro, algoritmo 37.2), § 37.7 (dati generati). Slide 5, 38–44, 51–52. Venti minuti.</li>
+      <li>Ripassi di geometria, solo i paragrafi che servono: <a href="https://visionbook.mit.edu/imaging.html" target="_blank">cap. 5</a> § 5.2 (BRDF, superfici lambertiane, slide 21), <a href="https://visionbook.mit.edu/nerf.html" target="_blank">cap. 45</a> § 45.6 (equazione del rendering), <a href="https://visionbook.mit.edu/imaging_geometry.html" target="_blank">cap. 39</a> (modello di camera, slide 22, 48), <a href="https://visionbook.mit.edu/3d_scene_understanding_stereo.html" target="_blank">cap. 40</a> (stereo, slide 29, 53), <a href="https://visionbook.mit.edu/3d_learning.html" target="_blank">cap. 43</a> (profondità monoculare, slide 50–52), <a href="https://visionbook.mit.edu/multiview.html" target="_blank">cap. 44</a> (structure from motion, slide 49, 55), <a href="https://visionbook.mit.edu/optical_flow.html" target="_blank">cap. 48</a> (flusso ottico, slide 30), <a href="https://visionbook.mit.edu/image_processing_fourier.html" target="_blank">cap. 16</a> (ampiezza e fase, slide 38).</li>
+    </ol>
+    <p><b>Solo negli articoli</b>: Playing for Data (Richter et al., ECCV 2016; pagina del dataset con 24 966 fotogrammi), FractalDB (Kataoka et al.), RCDB/ExFractalDB (CVPR 2022, tabella della slide 16), Improving Fractal Pre-training (WACV 2022), Tobin et al. (domain randomization, IROS 2017), FDA (Yang e Soatto, CVPR 2020), DANN (Ganin et al., JMLR 2016), AdaptSegNet (CVPR 2018), DAFormer (CVPR 2022), SHOT (ICML 2020), TENT (ICLR 2021), Fake It Till You Make It (CVPR 2023), Depth Anything V2 (595 mila sintetiche e 62 milioni di reali pseudo-etichettate, verificato sulla pagina del progetto), FoundationStereo (CVPR 2025), VGGT (CVPR 2025), SAM (ICCV 2023).</p>
+  </div>
+
+  <div class="card">
+    <h3>Le idee centrali</h3>
+    <div class="meta">Da saper ricostruire senza slide</div>
+    <p><b>1 · Perché il sintetico.</b> Un generatore conosce tutto della scena che disegna: le etichette (classi, maschere, profondità, flusso, LiDAR) sono esatte, dense e gratis. Serve soprattutto per i compiti densi e geometrici, impossibili da annotare a mano.</p>
+    <p><b>2 · Due usi.</b> Preaddestramento su categorie generate (frattali, contorni) che non c'entrano con il compito, poi fine-tuning sul reale; oppure supervisione diretta del compito con etichette nello stesso spazio del reale.</p>
+    <p><b>3 · Il domain gap e le tre risposte.</b> Rendere i dati più vari finché il reale sembra un'altra variazione (domain randomization); avvicinare i domini (Fourier DA sull'aspetto, allineamento avversario sulle feature o sulle uscite); usare i dati reali non etichettati con pseudo-etichette (self-training, mean teacher). Più, quando la sorgente non c'è, SHOT e TENT.</p>
+    <p><b>4 · Il covariate shift.</b> p<sub>S</sub>(x) ≠ p<sub>T</sub>(x) ma p(y | x) uguale: le immagini cambiano, la regola no. È l'ipotesi implicita di quasi tutta la domain adaptation.</p>
+    <p><b>5 · La ricetta dei foundation model geometrici.</b> Sintetico per la precisione, reale per la varietà, pseudo-etichette per collegarli: insegnante addestrato sul sintetico, studente sul reale pseudo-etichettato (Depth Anything V2), o modello che etichetta per sé stesso (SAM).</p>
+  </div>
+
+  <div class="card">
+    <h3>Notazione: slide e libro</h3>
+    <ul>
+      <li>Le slide usano R<sub>S</sub>, R<sub>T</sub> per i rischi attesi e R<sub>syn</sub>, R<sub>real</sub> per quelli empirici; il visionbook nel cap. 35 parla di generalization error su train e test.</li>
+      <li>θ̄ è sempre l'insegnante (media mobile o checkpoint precedente), θ lo studente.</li>
+      <li>In FDA M è una maschera binaria nel dominio di Fourier centrato (dopo fftshift); nell'articolo si chiama M<sub>β</sub> con β la frazione del lato.</li>
+      <li>λ cambia significato da slide a slide: scala proiettiva nella slide 22, peso di una loss nelle 25, 39, 41.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Cosa il libro aggiunge alle slide</h3>
+    <ul>
+      <li>Un esempio misurato di quanto vale un dato fuori distribuzione: nel § 35.3 servono circa 10 volte più esempi del dataset B per arrivare alle prestazioni sul dataset A che si hanno con esempi di A.</li>
+      <li>Le fonti del bias dei dataset (§ 35.5): punto di vista del fotografo, modo di raccolta. Sono le ragioni per cui anche due dataset reali hanno un domain gap fra loro.</li>
+      <li>L'equivarianza nella data augmentation (§ 36.2): se si trasforma l'immagine, per segmentazione e profondità si deve trasformare allo stesso modo anche l'etichetta.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="sec" id="l30-guida"><h2>Guida allo studio</h2><span>circa 2 ore e mezza: dispensa, schede, conti a mano, domande</span></div>
+<div class="guide">
+  <div class="card">
+    <h3>Blocco 1 · Dati sintetici e preaddestramento procedurale (45 minuti)</h3>
+    <div class="meta">Slide 4–19 · dispensa sezioni 1–3</div>
+    <ul>
+      <li>Scrivi 𝒟<sub>syn</sub> con z ∼ p(z) e (x, y) = 𝒢(z), e spiega perché l'obiettivo non cambia.</li>
+      <li>Spiega come si ottengono le etichette di GTA5 senza codice sorgente.</li>
+      <li>Scrivi un IFS e spiega cos'è una mappa contrattiva e l'attrattore; disegna un fiore con r(φ) = 1 + 0,3 cos 5φ.</li>
+      <li>Calcola una media FedAvg e spiega perché i frattali aiutano con client non-IID.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Blocco 2 · Rendering e supervisione sintetica (40 minuti)</h3>
+    <div class="meta">Slide 20–34 · dispensa sezioni 4–5</div>
+    <ul>
+      <li>Leggi a parole l'equazione del rendering, termine per termine.</li>
+      <li>Spiega perché profondità, flusso e maschere escono esatti dal renderer.</li>
+      <li>Calcola la disparità con f = 700 px, B = 0,12 m a 4 e a 20 m.</li>
+      <li>Spiega la differenza fra rendering fotorealistico e domain randomization, e il caso «papillon» delle immagini generate.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Blocco 3 · Domain adaptation e foundation model (60 minuti)</h3>
+    <div class="meta">Slide 36–59 · dispensa sezioni 6–9</div>
+    <ul>
+      <li>Compila a memoria la tabella delle impostazioni (slide 37).</li>
+      <li>Scrivi FDA in formule e in numpy; scrivi il min-max di DANN e spiega il gradient reversal.</li>
+      <li>Fai a mano la selezione delle pseudo-etichette con τ = 0,9 e l'aggiornamento EMA; calcola l'entropia di TENT per tre distribuzioni.</li>
+      <li>Retroproietta un pixel a mano e racconta la pipeline di Depth Anything V2 con i due numeri (595 mila, 62 milioni).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Domande tipo orale</h3>
+    <div class="meta">Prova a rispondere ad alta voce, poi apri la traccia</div>
+    <details><summary>Perché usare dati sintetici? Fai un esempio in cui sono l'unica opzione realistica.</summary><p>Il generatore conosce la scena, quindi le etichette sono esatte, dense e gratuite, e se ne producono quante se ne vogliono variando i parametri. Flusso ottico o profondità per ogni pixel sono impossibili da annotare a mano: FlyingThings3D, Kubric e Hypersim li danno per costruzione. Per la segmentazione, GTA5 ha dato quasi 25 mila fotogrammi etichettati con un'etichettatura semiautomatica.</p></details>
+    <details><summary>Come si preaddestra una rete senza immagini naturali? Funziona?</summary><p>Si definiscono categorie con formule: un IFS per ogni frattale (FractalDB), contorni radiali r(φ) = r<sub>0</sub> + a cos kφ (RCDB); le istanze sono perturbazioni dei parametri. Si classificano le categorie, poi si rifinisce sul compito vero. Rifinendo un ViT su ImageNet-1k, partire da ExFractalDB-21k o RCDB-21k dà 82,7% e 82,4% contro 81,8% partendo da ImageNet-21k. Utile anche nel federated learning, dove il server non può vedere i dati dei client.</p></details>
+    <details><summary>Cos'è la domain randomization e in cosa differisce dal rendering fotorealistico?</summary><p>Si campionano i parametri della scena (texture, luci, camera, sfondi, oggetti di disturbo) da una distribuzione larga e si addestra su tutto: min<sub>θ</sub> 𝔼<sub>z∼p<sub>rand</sub></sub> ℒ(f<sub>θ</sub>(ℛ(z)), y(z)). Il fotorealismo cerca di imitare il reale; la randomization cerca di coprirlo, così che il reale sia solo un'altra variazione. Nel libro è l'analogo della data augmentation per i simulatori.</p></details>
+    <details><summary>Quali impostazioni di domain adaptation conosci? Cosa distingue UDA, source-free e test-time?</summary><p>Solo sorgente, supervisionata, semi-supervisionata, UDA, senza sorgente, domain generalization, test-time (slide 37). UDA: sorgente etichettata e bersaglio non etichettato. Source-free: un modello sorgente già addestrato ma non i suoi dati, più il bersaglio non etichettato (SHOT). Test-time: si adatta durante l'inferenza sui dati che arrivano (TENT minimizza l'entropia aggiornando solo le normalizzazioni). Domain generalization: nessun dato del bersaglio.</p></details>
+    <details><summary>Spiega Fourier Domain Adaptation.</summary><p>Si prende la trasformata di Fourier di un'immagine sorgente e di una bersaglio, si sostituisce l'ampiezza alle basse frequenze (un quadrato centrale) della sorgente con quella del bersaglio, si tiene la fase della sorgente e si antitrasforma. Si ottiene la scena sorgente con colori e luce del bersaglio; si allena con le etichette originali. Funziona perché la fase porta la struttura e l'ampiezza bassa l'aspetto globale, ma la separazione è empirica. Nessuna rete da addestrare per la traduzione.</p></details>
+    <details><summary>Allineamento avversario: scrivi l'obiettivo e spiega il gradient reversal.</summary><p>V(g, D) = 𝔼<sub>S</sub> log D(g(x)) + 𝔼<sub>T</sub> log(1 − D(g(x))); min<sub>g,h</sub> max<sub>D</sub> R<sub>S</sub>(h ∘ g) + λV. D impara a distinguere i domini dalle feature, g a confonderlo, h il compito sulla sorgente. Il gradient reversal layer moltiplica il gradiente per un numero negativo nel passaggio da D a g, così una sola discesa del gradiente aggiorna i due in direzioni opposte. AdaptSegNet fa lo stesso sulle mappe di segmentazione in uscita.</p></details>
+    <details><summary>Self-training e mean teacher: come funzionano e qual è il rischio?</summary><p>L'insegnante θ̄ etichetta il bersaglio; si tengono solo le previsioni con confidenza sopra τ (maschera m<sub>j</sub>); lo studente impara su sorgente e pseudo-etichette con peso λ. Nel mean teacher l'insegnante è la media mobile esponenziale dello studente, θ̄ ← αθ̄ + (1 − α)θ, più stabile. Rischio: un errore sicuro dell'insegnante viene imparato e rinforzato; si mitiga con la soglia, il bilanciamento per classe (CBST, rare class sampling in DAFormer) e l'insegnante lento.</p></details>
+    <details><summary>Come è addestrato Depth Anything V2 e perché non direttamente sul sintetico?</summary><p>Un insegnante grande su 595 mila immagini sintetiche con profondità esatta (dettagli fini precisi), poi pseudo-profondità su 62 milioni di immagini reali, poi uno studente su queste. Il sintetico da solo ha precisione ma poca varietà e uno spostamento di distribuzione; il reale annotato ha varietà ma etichette grossolane. Le pseudo-etichette prendono il meglio dei due. Backbone DINOv2, decoder DPT; il modello generale dà profondità relativa.</p></details>
+  </div>
+</div>

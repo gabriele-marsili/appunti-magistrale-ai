@@ -1,0 +1,284 @@
+{
+ "risorse": {
+  "27988": {
+   "L": "L1",
+   "titolo": "Introduction to Computer Vision",
+   "path": "L1.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/101326/mod_resource/content/1/slides.pdf",
+   "last_modified": "Mon, 14 Sep 2026 16:34:11 GMT",
+   "size": 0
+  },
+  "28098": {
+   "L": "L2",
+   "titolo": "Image Formation",
+   "path": "L2.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/101710/mod_resource/content/1/slides.pdf",
+   "last_modified": "Wed, 16 Sep 2026 13:37:41 GMT",
+   "size": 0
+  },
+  "28161": {
+   "L": "L3",
+   "titolo": "Convolution and Fourier Transform",
+   "path": "L3.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/102075/mod_resource/content/1/slides.pdf",
+   "last_modified": "Thu, 17 Sep 2026 13:08:38 GMT",
+   "size": 0
+  },
+  "28187": {
+   "L": "L4",
+   "titolo": "Lab - Fourier and Convolution 1D",
+   "path": "L4/lab/04-lab-fourier-convolution.zip",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/102326/mod_resource/content/1/04-lab-fourier-convolution.zip?forcedownload=1",
+   "last_modified": "Tue, 22 Sep 2026 07:09:06 GMT",
+   "size": 0
+  },
+  "28255": {
+   "L": "L5",
+   "titolo": "Blur and Image Derivatives",
+   "path": "L5.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/102484/mod_resource/content/1/slides.pdf",
+   "last_modified": "Wed, 23 Sep 2026 15:06:16 GMT",
+   "size": 0
+  },
+  "28338": {
+   "L": "L6",
+   "titolo": "Aliasing and Image Pyramids",
+   "path": "L6.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/103268/mod_resource/content/1/slides.pdf",
+   "last_modified": "Mon, 05 Oct 2026 15:11:28 GMT",
+   "size": 0
+  },
+  "28275": {
+   "L": "L6",
+   "titolo": "Image Blending notebook",
+   "path": "L6/lab/06-image-blending.zip",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/102621/mod_resource/content/1/06-image-blending.zip?forcedownload=1",
+   "last_modified": "Thu, 24 Sep 2026 12:47:38 GMT",
+   "size": 0
+  },
+  "28298": {
+   "L": "L7",
+   "titolo": "Lab - Images",
+   "path": "L7/lab/lab-images.zip",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/102832/mod_resource/content/1/lab-images.zip?forcedownload=1",
+   "last_modified": "Tue, 29 Sep 2026 06:38:19 GMT",
+   "size": 0
+  },
+  "28312": {
+   "L": "L8",
+   "titolo": "Keypoint Detection",
+   "path": "L8.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/102977/mod_resource/content/1/slides.pdf",
+   "last_modified": "Wed, 30 Sep 2026 13:57:03 GMT",
+   "size": 0
+  },
+  "28329": {
+   "L": "L9",
+   "titolo": "Matching and Homographies",
+   "path": "L9.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/103023/mod_resource/content/1/slides.pdf",
+   "last_modified": "Thu, 01 Oct 2026 14:01:43 GMT",
+   "size": 0
+  },
+  "28340": {
+   "L": "L10",
+   "titolo": "Lab - Image Panorama",
+   "path": "L10/lab/lab-panorama.zip",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/103288/mod_resource/content/1/lab-panorama.zip?forcedownload=1",
+   "last_modified": "Tue, 06 Oct 2026 06:45:41 GMT",
+   "size": 0
+  },
+  "28352": {
+   "L": "L11",
+   "titolo": "Geometry and Pinhole Camera",
+   "path": "L11.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/103367/mod_resource/content/1/slides.pdf",
+   "last_modified": "Wed, 07 Oct 2026 13:52:39 GMT",
+   "size": 0
+  },
+  "28363": {
+   "L": "L12",
+   "titolo": "Camera Calibration",
+   "path": "L12.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/103454/mod_resource/content/1/slides.pdf",
+   "last_modified": "Thu, 08 Oct 2026 13:56:02 GMT",
+   "size": 0
+  },
+  "28364": {
+   "L": "L12",
+   "titolo": "Camera Calibration - OpenCV sample",
+   "path": "L12/lab/camera-calibration.zip",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/103455/mod_resource/content/1/camera-calibration.zip?forcedownload=1",
+   "last_modified": "Thu, 08 Oct 2026 13:57:39 GMT",
+   "size": 0
+  },
+  "28384": {
+   "L": "L13",
+   "titolo": "Depth Prediction",
+   "path": "L13.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/103584/mod_resource/content/1/slides.pdf",
+   "last_modified": "Tue, 13 Oct 2026 06:36:15 GMT",
+   "size": 0
+  },
+  "28385": {
+   "L": "L13",
+   "titolo": "Depth Prediction - code",
+   "path": "L13/lab/depth-prediction.zip",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/103585/mod_resource/content/1/depth-prediction.zip?forcedownload=1",
+   "last_modified": "Tue, 13 Oct 2026 06:37:20 GMT",
+   "size": 0
+  },
+  "28401": {
+   "L": "L14",
+   "titolo": "seminar - CoEvolution",
+   "path": "L14/lab/CoEvolution.zip",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/103617/mod_resource/content/1/CoEvolution.zip?forcedownload=1",
+   "last_modified": "Fri, 16 Oct 2026 07:48:52 GMT",
+   "size": 0
+  },
+  "28407": {
+   "L": "L15",
+   "titolo": "CNN",
+   "path": "L15.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/103673/mod_resource/content/1/slides.pdf",
+   "last_modified": "Tue, 20 Oct 2026 06:38:56 GMT",
+   "size": 0
+  },
+  "28422": {
+   "L": "L16",
+   "titolo": "Lab - CNN",
+   "path": "L16/lab/cnn.ipynb",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/103754/mod_resource/content/1/cnn.ipynb",
+   "last_modified": "Wed, 21 Oct 2026 13:45:13 GMT",
+   "size": 0
+  },
+  "28432": {
+   "L": "L17",
+   "titolo": "ViT, U-Net, Dense Prediction",
+   "path": "L17.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/103795/mod_resource/content/2/main.pdf",
+   "last_modified": "Tue, 27 Oct 2026 11:25:01 GMT",
+   "size": 0
+  },
+  "28449": {
+   "L": "L18",
+   "titolo": "Lab - ViT",
+   "path": "L18/lab/vit_trained.ipynb",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/103858/mod_resource/content/3/vit_trained.ipynb",
+   "last_modified": "Tue, 27 Oct 2026 11:22:33 GMT",
+   "size": 0
+  },
+  "28460": {
+   "L": "L19",
+   "titolo": "Object Detection and Segmentation",
+   "path": "L19.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/103882/mod_resource/content/2/main.pdf",
+   "last_modified": "Wed, 28 Oct 2026 17:06:01 GMT",
+   "size": 0
+  },
+  "28479": {
+   "L": "L20",
+   "titolo": "Lab - Object Detection and Segmentation",
+   "path": "L20/lab/lab_obj_det_with_sol.zip",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/103931/mod_resource/content/2/lab_obj_det_with_sol.zip?forcedownload=1",
+   "last_modified": "Tue, 03 Nov 2026 13:47:08 GMT",
+   "size": 0
+  },
+  "28516": {
+   "L": "L21",
+   "titolo": "Self-Supervised Contrastive Learning",
+   "path": "L21.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/104113/mod_resource/content/1/slides.pdf",
+   "last_modified": "Wed, 04 Nov 2026 14:57:24 GMT",
+   "size": 0
+  },
+  "28532": {
+   "L": "L22",
+   "titolo": "SSL and Vision Foundation Models",
+   "path": "L22.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/104153/mod_resource/content/1/SSL%20Lesson%20-%20CV%20course%2011_2026.pdf",
+   "last_modified": "Thu, 05 Nov 2026 15:08:27 GMT",
+   "size": 0
+  },
+  "28551": {
+   "L": "L23",
+   "titolo": "Lab - SSL",
+   "path": "L23/lab/lab_ssl.zip",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/104235/mod_resource/content/1/lab_ssl.zip?forcedownload=1",
+   "last_modified": "Mon, 09 Nov 2026 21:54:07 GMT",
+   "size": 0
+  },
+  "28561": {
+   "L": "L23",
+   "titolo": "Lab - SSL - solutions",
+   "path": "L23/lab/solutions_ssl.zip",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/104263/mod_resource/content/1/solutions_ssl.zip?forcedownload=1",
+   "last_modified": "Wed, 11 Nov 2026 14:22:01 GMT",
+   "size": 0
+  },
+  "28562": {
+   "L": "L24",
+   "titolo": "Vision-Language Models",
+   "path": "L24.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/104264/mod_resource/content/2/main.pdf",
+   "last_modified": "Wed, 11 Nov 2026 15:06:41 GMT",
+   "size": 0
+  },
+  "28574": {
+   "L": "L25",
+   "titolo": "Parameter-Efficient Fine-Tuning",
+   "path": "L25.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/104295/mod_resource/content/2/main.pdf",
+   "last_modified": "Fri, 13 Nov 2026 08:40:01 GMT",
+   "size": 0
+  },
+  "28616": {
+   "L": "L26",
+   "titolo": "Lab - VLMs and PEFT",
+   "path": "L26/lab/lab_vlm_peft.ipynb",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/104367/mod_resource/content/1/lab_vlm_peft.ipynb",
+   "last_modified": "Tue, 17 Nov 2026 03:34:18 GMT",
+   "size": 0
+  },
+  "28634": {
+   "L": "L27",
+   "titolo": "Diffusion Models",
+   "path": "L27.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/104403/mod_resource/content/1/main.pdf",
+   "last_modified": "Wed, 18 Nov 2026 15:11:04 GMT",
+   "size": 0
+  },
+  "28644": {
+   "L": "L28",
+   "titolo": "Personalized Diffusion Models",
+   "path": "L28.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/104424/mod_resource/content/1/main.pdf",
+   "last_modified": "Thu, 19 Nov 2026 15:10:21 GMT",
+   "size": 0
+  },
+  "28667": {
+   "L": "L29",
+   "titolo": "Vision-Language-Action Models",
+   "path": "L29.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/104466/mod_resource/content/1/main.pdf",
+   "last_modified": "Tue, 24 Nov 2026 08:05:56 GMT",
+   "size": 21757575
+  },
+  "28679": {
+   "L": "L30",
+   "titolo": "Synthetic Data and Domain Adaptation",
+   "path": "L30.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/104492/mod_resource/content/1/main.pdf",
+   "last_modified": "Wed, 25 Nov 2026 15:09:21 GMT",
+   "size": 49948974
+  },
+  "28695": {
+   "L": "L31",
+   "titolo": "Open World Learning",
+   "path": "L31.pdf",
+   "url": "https://elearning.di.unipi.it/pluginfile.php/104523/mod_resource/content/1/slides.pdf",
+   "last_modified": "Thu, 26 Nov 2026 14:46:02 GMT",
+   "size": 3273027
+  }
+ }
+}

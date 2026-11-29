@@ -1,0 +1,500 @@
+{
+"L": "L30",
+"segs": [
+{
+"a": "In una frase: un renderer o un generator",
+"b": 0,
+"t": "Per insegnare a una rete a stimare la profondità di ogni pixel servirebbero milioni di immagini con la distanza esatta di ogni punto. Nessuno le sa annotare a mano. Oggi vediamo come si risolve questo problema generando i dati al computer, e quali guai porta questa scelta."
+},
+{
+"a": "In una frase: un renderer o un generator",
+"b": 0,
+"t": "Alla fine saprai spiegare perché i dati sintetici danno etichette perfette, cos'è il domain gap, e quattro modi di ridurlo: la domain randomization, la Fourier Domain Adaptation, l'allineamento avversario e le pseudo etichette. E vedrai come sono addestrati i grandi modelli di profondità di oggi."
+},
+{
+"a": "Prima di iniziare",
+"b": 1,
+"t": "Prima di partire, cosa ti serve. La proiezione con la matrice K della camera, la disparità dello stereo, ampiezza e fase della trasformata di Fourier, e l'idea di insegnante e studente con la media mobile, che hai visto in DINO."
+},
+{
+"a": "Questa volta il libro aiuta davvero: il ",
+"b": 4,
+"t": "Questa volta il libro di testo aiuta davvero: ci sono un capitolo sullo spostamento di distribuzione, uno sulla data augmentation e paragrafi sulla domain adaptation. I metodi specifici invece sono solo negli articoli."
+},
+{
+"a": "Guarda prima queste pagine e video",
+"b": 5,
+"t": "Le pagine di Playing for Data e di Depth Anything sono un complemento con molte immagini, e c'è un video facoltativo sull'affidabilità delle reti nel mondo reale. Guardali prima o dopo, come preferisci."
+},
+{
+"a": "1. Il problema delle etichette e l'idea ",
+"b": 7,
+"t": "Partiamo dal problema delle etichette."
+},
+{
+"a": "Il problema. Per addestrare una rete che",
+"b": 8,
+"t": "Per una rete che segmenta le strade servono immagini con un'etichetta per ogni pixel, e annotarne una costa circa un'ora e mezza. Per la profondità o il flusso ottico è peggio: nessun umano sa scrivere la distanza esatta di ogni pixel."
+},
+{
+"a": "L'idea. Un programma che disegna una sce",
+"b": 9,
+"t": "L'idea è semplice. Un programma che disegna una scena sa cosa sta disegnando. Se generiamo le immagini al computer, le etichette sono un sottoprodotto."
+},
+{
+"a": "z sono i parametri di generazione (quali",
+"b": 11,
+"t": "Leggiamo la formula. Si campionano dei parametri z, cioè quali oggetti, dove, che luce, che camera. Il generatore G produce insieme l'immagine x e l'etichetta y. E nota: la loss e l'addestramento non cambiano, cambiano solo i dati."
+},
+{
+"a": "Il primo esempio famoso è un videogioco.",
+"b": 12,
+"t": "Il primo esempio famoso è un videogioco, GTA cinque. Il codice non è pubblico, e allora i ricercatori hanno intercettato i comandi grafici fra il gioco e la scheda video. Ogni pixel è disegnato da una combinazione di forma, texture e programma grafico. Un umano etichetta la combinazione una volta, questa è un'auto, e l'etichetta vale in tutti i fotogrammi. Così sono nati quasi 25 mila fotogrammi etichettati."
+},
+{
+"a": "Il primo esempio famoso è un videogioco.",
+"b": 12,
+"t": "Vale la pena capire perché il trucco funziona. Il gioco usa sempre la stessa forma tre di e la stessa texture per disegnare un certo modello di auto, in qualunque fotogramma compaia. Quindi riconoscendo la combinazione con un codice, chiamato hash, si riconosce l'oggetto ovunque, senza sapere niente del codice del gioco."
+},
+{
+"a": "Dalla slide 6: fotogrammi di GTA V e le ",
+"b": 13,
+"t": "Nella figura vedi a sinistra i fotogrammi del gioco, a destra le etichette: strada viola, auto blu, vegetazione verde, cielo azzurro."
+},
+{
+"a": "Il libro dà una ragione in più (§ 37.7):",
+"b": 14,
+"t": "Il libro aggiunge un'osservazione: i dati generati non sono solo una copia economica. Puoi produrne quanti vuoi, e puoi chiedere proprio le situazioni rare che ti mancano."
+},
+{
+"a": "Il punto Un generatore conosce la scena ",
+"b": 15,
+"t": "Da portare a casa: un generatore conosce la scena, quindi dà etichette esatte, dense e gratuite. È decisivo per i compiti geometrici."
+},
+{
+"a": "2. Il prezzo: il domain gap",
+"b": 16,
+"t": "Ma c'è un prezzo, ed è il tema di tutta la lezione."
+},
+{
+"a": "Il problema. Addestri un segmentatore su",
+"b": 17,
+"t": "Addestri un segmentatore sulle immagini del videogioco e lo provi su foto vere di una città tedesca. Funziona molto peggio. Le auto sono sempre auto, ma luce, colori e texture sono diversi."
+},
+{
+"a": "Dalla slide 9 (CyCADA): sorgente, sorgen",
+"b": 18,
+"t": "In questa figura, in alto a sinistra c'è un'immagine del gioco, a destra una foto vera, e al centro la stessa immagine del gioco con l'aspetto della foto vera: colori più spenti, luce diversa. In basso la stessa cosa con le cifre: numeri civici fotografati portati nello stile delle cifre scritte a mano."
+},
+{
+"a": "L'idea. Una rete impara bene dove ha vis",
+"b": 19,
+"t": "Perché succede? Una rete impara bene dove ha visto dati, e nessuno le garantisce niente altrove."
+},
+{
+"a": "Figura generata, nello spirito del § 35.",
+"b": 20,
+"t": "Guarda il grafico. I punti blu di addestramento stanno sulla parte quasi piatta della curva verde. La retta stimata su di loro va benissimo lì. Ma i triangoli rossi del test vengono da un'altra zona, dove la curva sale, e la retta li manca completamente."
+},
+{
+"a": "La matematica. Si chiama sorgente S il d",
+"b": 21,
+"t": "Diamo dei nomi. Sorgente è il dominio dove abbiamo le etichette, bersaglio quello dove vogliamo funzionare. L'ipotesi tipica si chiama covariate shift: la distribuzione delle immagini cambia, ma la probabilità dell'etichetta data l'immagine resta la stessa."
+},
+{
+"a": "A parole: le immagini cambiano, la regol",
+"b": 23,
+"t": "A parole: cambia l'aspetto, non la regola. Un'auto del videogioco e un'auto di Monaco sono entrambe auto. Il problema non è imparare cos'è un'auto, ma riconoscerla con un aspetto diverso."
+},
+{
+"a": "A parole: le immagini cambiano, la regol",
+"b": 23,
+"t": "Il libro racconta un esempio vissuto dagli stessi autori. Un loro colorizzatore addestrato su ImageNet funzionava benissimo sulle immagini di test, e malissimo sulle foto storiche che gli utenti di Reddit gli davano in pasto. ImageNet è pieno di foto digitali di animali, non di vecchie foto di persone. È lo stesso fenomeno."
+},
+{
+"a": "Il punto Il sintetico ha un costo: il do",
+"b": 24,
+"t": "Da portare a casa: il sintetico ha un costo, il domain gap, e una rete addestrata solo sulla sorgente non sa cosa fare dove non ha visto dati."
+},
+{
+"a": "3. Preaddestrare senza immagini vere: fr",
+"b": 25,
+"t": "Prima di vedere come ridurre il gap, un uso del sintetico molto particolare: preaddestrare senza nessuna immagine vera."
+},
+{
+"a": "Il problema. A volte non si possono racc",
+"b": 26,
+"t": "A volte le immagini non si possono raccogliere: privacy, licenze, dati che restano negli ospedali."
+},
+{
+"a": "L'idea. Si inventano categorie con delle",
+"b": 27,
+"t": "L'idea è inventare categorie con delle formule e allenare la rete a distinguerle. Le categorie non c'entrano niente con il compito finale. Servono a far imparare bordi, texture e forme, le stesse cose che una rete impara nei primi strati su ImageNet."
+},
+{
+"a": "Frattali. Un sistema di funzioni iterate",
+"b": 28,
+"t": "Prima formula: i frattali. Un sistema di funzioni iterate è un insieme di trasformazioni affini. Parti da un punto, scegli a caso una trasformazione, la applichi, e ripeti. Se le trasformazioni sono contrattive, cioè avvicinano i punti, alla fine il punto finisce sempre su una forma precisa, che si chiama attrattore."
+},
+{
+"a": "Figura generata con il «gioco del caos»:",
+"b": 29,
+"t": "Ecco due esempi generati così. A sinistra tre trasformazioni che dimezzano le distanze danno il triangolo di Sierpinski. A destra quattro trasformazioni danno una felce. Bastano sei numeri per trasformazione per descrivere una forma intera."
+},
+{
+"a": "FractalDB definisce ogni categoria come ",
+"b": 30,
+"t": "FractalDB fa di ogni combinazione di parametri una categoria, e di ogni piccola perturbazione un'istanza. Le prime versioni erano silhouette bianche su nero."
+},
+{
+"a": "Dalla slide 13 (Anderson e Farrell, 2022",
+"b": 31,
+"t": "Nella figura vedi lo stesso frattale in quattro versioni: bianco su nero, composto da più pezzi, colorato, e colorato su uno sfondo. Più l'immagine somiglia alle statistiche delle foto vere, meglio trasferisce."
+},
+{
+"a": "Contorni. Kataoka e colleghi (2022) si s",
+"b": 32,
+"t": "Seconda formula, ancora più semplice: contorni chiusi in cui la distanza dal centro oscilla k volte in un giro."
+},
+{
+"a": "Figura generata: r(φ) = 1 + a cos(kφ) co",
+"b": 33,
+"t": "Nella figura, da sinistra, tre onde, cinque, otto e venti. Il parametro k conta le onde, il parametro a ne regola la profondità. E il raggio medio deve essere maggiore di a, altrimenti il raggio diventerebbe negativo."
+},
+{
+"a": "Il risultato (slide 16): rifinendo un Vi",
+"b": 34,
+"t": "Il risultato è sorprendente. Rifinendo un Vision Transformer su ImageNet, partire dai frattali estesi dà l'ottantadue virgola sette per cento, partire dai contorni l'ottantadue virgola quattro, partire da ventuno mila classi di foto vere l'ottantuno virgola otto. Attenzione però a cosa significa: il fine tuning usa comunque ImageNet vero. Si sostituisce solo il punto di partenza."
+},
+{
+"a": "Un'applicazione naturale è il federated ",
+"b": 35,
+"t": "Un'applicazione naturale è il federated learning. Tanti client tengono i loro dati e mandano al server solo i pesi, che il server media in proporzione al numero di esempi. Se i dati dei client sono molto diversi, i modelli locali divergono. Il server, che non può vedere i dati, preaddestra sui frattali e dà a tutti la stessa partenza, e questo aiuta."
+},
+{
+"a": "Un'applicazione naturale è il federated ",
+"b": 35,
+"t": "Un esempio numerico della media pesata. Due client, uno con 100 esempi e uno con 300. Il primo ha il peso a 2, il secondo a 6. Il server dà un quarto di peso al primo e tre quarti al secondo, e ottiene 5: come se avesse messo insieme i 400 esempi."
+},
+{
+"a": "Il punto Categorie definite da formule (",
+"b": 36,
+"t": "Da portare a casa: categorie definite da formule danno un preaddestramento senza immagini vere, perché insegnano bordi, texture e forme."
+},
+{
+"a": "4. Il renderer come fabbrica di etichett",
+"b": 37,
+"t": "Torniamo ai dati per compiti precisi, e alla fabbrica di etichette per eccellenza: il renderer."
+},
+{
+"a": "L'idea. Il rendering è la formazione del",
+"b": 39,
+"t": "Il rendering è la formazione dell'immagine fatta al contrario: data la scena tre di, la camera, le luci e i materiali, calcola l'immagine. Il modello fisico è l'equazione del rendering."
+},
+{
+"a": "A parole: la luce che esce da un punto x",
+"b": 41,
+"t": "Leggiamola a parole. La luce che esce da un punto verso di noi è quella che il punto emette, più la somma su tutte le direzioni della luce che arriva, moltiplicata per una funzione del materiale, la BRDF, e per il coseno dell'angolo d'arrivo. Per una superficie opaca ideale, detta lambertiana, la BRDF è costante e resta solo il coseno."
+},
+{
+"a": "Il punto per noi è un altro: il renderer",
+"b": 42,
+"t": "Ma il punto per noi è un altro. Per disegnare, il renderer deve sapere quale oggetto colpisce ogni raggio e a che distanza. Quindi profondità, maschere e flusso ottico escono gratis, e allineati pixel per pixel."
+},
+{
+"a": "Figura generata con un mini renderer di ",
+"b": 43,
+"t": "Guarda la figura, prodotta da un mini renderer di poche righe. A sinistra l'immagine: un pavimento a scacchi, una sfera rossa e una blu. Al centro la profondità esatta di ogni pixel. A destra la segmentazione. Nessuna annotazione, tutto dalla stessa scena."
+},
+{
+"a": "Su questa idea sono costruiti molti data",
+"b": 44,
+"t": "Su questa idea sono costruiti molti dataset: per la guida, per lo stereo, per il flusso, per il LiDAR, dove il raggio laser si ferma alla prima superficie e il punto eredita la classe dell'oggetto. Un conto per capire perché servono: con una focale di 700 pixel e 12 centimetri fra le camere, un punto a 4 metri ha disparità 21 pixel, uno a 20 metri solo 4. Per stimarla al pixel servono milioni di esempi esatti."
+},
+{
+"a": "Su questa idea sono costruiti molti data",
+"b": 44,
+"t": "Una cosa da notare: queste etichette non sono stime fatte da qualcuno, sono esatte per costruzione. Il rumore e i buchi dei sensori veri semplicemente non esistono. È un vantaggio, ma anche una fonte di gap: una rete abituata a profondità perfette deve poi lavorare con camere vere."
+},
+{
+"a": "Il punto Il renderer deve calcolare per ",
+"b": 45,
+"t": "Da portare a casa: il renderer deve calcolare per ogni pixel cosa si vede e a che distanza, quindi le etichette geometriche sono un sottoprodotto esatto."
+},
+{
+"a": "5. Coprire invece di imitare: domain ran",
+"b": 46,
+"t": "Ora il primo modo di ridurre il gap."
+},
+{
+"a": "Il problema. Rendere le immagini sinteti",
+"b": 47,
+"t": "Rendere le immagini sintetiche identiche a quelle vere è difficilissimo. C'è un'altra strada?"
+},
+{
+"a": "L'idea. Invece di imitare il reale, lo s",
+"b": 48,
+"t": "Invece di imitare il reale, lo si circonda. Si campionano texture assurde, luci, camere, sfondi, oggetti di disturbo, da una distribuzione larghissima, e si addestra su tutto."
+},
+{
+"a": "Se la variabilità è abbastanza, il mondo",
+"b": 50,
+"t": "Se la variabilità è abbastanza, il mondo reale per la rete è solo un'altra variazione. Il libro la presenta come la data augmentation dei simulatori: invece di trasformare immagini esistenti, si randomizza il simulatore."
+},
+{
+"a": "Se la variabilità è abbastanza, il mondo",
+"b": 50,
+"t": "C'è un'intuizione utile. Se in addestramento la rete ha visto oggetti verdi, viola, a scacchi, sotto luci di ogni tipo, impara che il colore e la luce non contano per riconoscere un cubo. E quando vede la foto vera, con i suoi colori normali, non c'è niente di nuovo per lei."
+},
+{
+"a": "Dalla slide 23 (Tobin et al., 2017): in ",
+"b": 51,
+"t": "Nella figura, i nove riquadri di sinistra sono le immagini di addestramento: tavoli con colori e texture innaturali, sempre diversi. A destra c'è la foto vera del test. Nessuna immagine di training è realistica, ma il test cade dentro la loro varietà."
+},
+{
+"a": "Immagini dai modelli di diffusione. Un'a",
+"b": 52,
+"t": "Un'altra fonte di dati sono i modelli di diffusione: chiedi mille immagini di una classe e le filtri con CLIP. Ma attenzione: un'alta similarità con il testo non garantisce che l'etichetta sia giusta."
+},
+{
+"a": "Dalla slide 24 (Sariyildiz et al., 2023)",
+"b": 53,
+"t": "Guarda la colonna di sinistra. Papillon in ImageNet è una razza di cane, ma con il solo nome il generatore disegna farfalle, perché papillon in francese significa farfalla. E le navi pirata diventano cartoni animati. Le righe successive aggiungono al prompt la definizione o la categoria e correggono il problema."
+},
+{
+"a": "In medicina le immagini generate servono",
+"b": 54,
+"t": "In medicina si usano immagini generate per riempire classi e gruppi di pazienti rari, ma con il rischio di inventare caratteristiche clinicamente false."
+},
+{
+"a": "Il punto Domain randomization: rendere l",
+"b": 55,
+"t": "Da portare a casa: la domain randomization rende la sorgente così varia che il bersaglio ci cade dentro, e le immagini generate vanno verificate."
+},
+{
+"a": "6. Adattare l'aspetto: Fourier Domain Ad",
+"b": 56,
+"t": "Secondo modo: adattare l'aspetto."
+},
+{
+"a": "Il problema. Abbiamo un modello sorgente",
+"b": 57,
+"t": "Il caso più comune è questo: abbiamo la sorgente con etichette e immagini del bersaglio senza etichette. Si chiama adattamento di dominio non supervisionato."
+},
+{
+"a": "Il problema. Abbiamo un modello sorgente",
+"b": 57,
+"t": "Esistono varie situazioni. Si può avere qualche etichetta del bersaglio, nessuna, oppure non avere più nemmeno i dati della sorgente ma solo il modello già addestrato. C'è perfino il caso estremo in cui ci si adatta durante l'uso, immagine dopo immagine. Le slide le riassumono in una tabella: imparala, perché all'orale è facile che te la chiedano."
+},
+{
+"a": "L'idea. Se il gap è soprattutto di «stil",
+"b": 58,
+"t": "Se il gap è soprattutto di stile, possiamo trasportare lo stile del bersaglio sulle immagini sorgente e allenare su quelle. Ricordi la lezione su Fourier? La fase porta la struttura, cioè dove sono i bordi. L'ampiezza alle basse frequenze porta l'aspetto globale, cioè luminosità e tinta."
+},
+{
+"a": "A e Φ sono ampiezza e fase della trasfor",
+"b": 60,
+"t": "La ricetta: si calcola la trasformata delle due immagini, si prende l'ampiezza delle basse frequenze dal bersaglio, tutto il resto e la fase dalla sorgente, e si antitrasforma. Nessuna rete da addestrare."
+},
+{
+"a": "FDA calcolata sulle immagini della slide",
+"b": 61,
+"t": "Questa figura è calcolata davvero sulle immagini della lezione. In alto a sinistra la sorgente del videogioco, in basso a destra la foto vera. Con un quadratino piccolissimo di frequenze, in alto a destra, la scena del gioco prende i toni grigio verdi della foto e resta intatta. Con un quadrato più grande, in basso a sinistra, compaiono macchie: stai copiando frequenze che non sono più solo stile."
+},
+{
+"a": "In numpy sono poche righe: np.fft.fft2 ,",
+"b": 62,
+"t": "In codice sono poche righe con le funzioni di numpy per la trasformata. Ma ricorda che la separazione fra struttura e aspetto è empirica, non esatta."
+},
+{
+"a": "Il punto FDA scambia l'ampiezza alle bas",
+"b": 63,
+"t": "Da portare a casa: FDA scambia l'ampiezza bassa di Fourier, tiene la fase, e le etichette della sorgente restano valide."
+},
+{
+"a": "7. Adattare le feature: il gioco avversa",
+"b": 64,
+"t": "Terzo modo: adattare le feature, cioè fare in modo che la rete veda i due domini allo stesso modo, dentro."
+},
+{
+"a": "L'idea. Si aggiunge un discriminatore D ",
+"b": 66,
+"t": "Si aggiunge un discriminatore, una piccola rete che guarda le feature e cerca di indovinare se vengono dalla sorgente o dal bersaglio. L'estrattore di feature viene allenato a ingannarlo. Se alla fine il discriminatore non ci riesce più, le feature dei due domini sono indistinguibili, e la testa allenata sulla sorgente funziona anche sul bersaglio."
+},
+{
+"a": "D(g(x)) è la probabilità che x venga dal",
+"b": 68,
+"t": "Nella formula, il discriminatore massimizza la sua capacità di distinguere, l'estrattore la minimizza, e intanto la testa impara il compito sulla sorgente. È lo stesso gioco delle GAN, con le feature del bersaglio al posto delle immagini false."
+},
+{
+"a": "Dalla slide 39 (Ganin et al., 2016): est",
+"b": 69,
+"t": "Nello schema vedi in verde l'estrattore, in blu il predittore delle etichette, in rosa il classificatore di dominio. Fra il verde e il rosa c'è un pezzo chiamato gradient reversal layer."
+},
+{
+"a": "Il trucco pratico è il gradient reversal",
+"b": 70,
+"t": "Il trucco: in avanti non fa niente, all'indietro cambia segno al gradiente. Così con una sola discesa del gradiente il discriminatore migliora e l'estrattore lo peggiora. Una variante applica la stessa idea alle mappe di segmentazione in uscita, dove i due domini si somigliano di più."
+},
+{
+"a": "Il trucco pratico è il gradient reversal",
+"b": 70,
+"t": "Un dettaglio: perché tanta fatica per fare un gioco a due con una sola discesa del gradiente? Perché è più semplice ed efficiente che alternare due ottimizzazioni separate, come si fa nelle GAN classiche."
+},
+{
+"a": "Il punto Allineamento avversario: un dis",
+"b": 71,
+"t": "Da portare a casa: l'allineamento avversario rende le feature dei due domini indistinguibili, con un gradient reversal."
+},
+{
+"a": "8. Imparare dal bersaglio: pseudo-etiche",
+"b": 72,
+"t": "Quarto modo, il più usato oggi: imparare direttamente dal bersaglio."
+},
+{
+"a": "L'idea. Il self-training : un insegnante",
+"b": 74,
+"t": "Le immagini del bersaglio sono lì, senza etichette. L'idea del self training è farsele da soli: un insegnante etichetta il bersaglio, si tengono solo le previsioni di cui è sicuro, e lo studente impara su sorgente e pseudo etichette."
+},
+{
+"a": "θ̄ è l'insegnante, θ lo studente; m j va",
+"b": 76,
+"t": "Nella formula la pseudo etichetta è la classe più probabile per l'insegnante, e una maschera vale uno solo se la confidenza supera una soglia tau. Perché la soglia funziona? Perché le previsioni sicure sono più spesso giuste."
+},
+{
+"a": "Figura generata: confidenza dell'insegna",
+"b": 77,
+"t": "Guarda l'istogramma: in verde i pixel previsti giusti, in rosso quelli sbagliati. Nel complesso le previsioni giuste sono circa tre su quattro. Ma a destra della linea tratteggiata, sopra zero virgola nove, si tiene circa un quarto dei pixel, e di quelli il novantasei per cento è giusto."
+},
+{
+"a": "Il rischio è il confirmation bias : se l",
+"b": 78,
+"t": "Il rischio si chiama confirmation bias: se l'insegnante sbaglia con sicurezza, lo studente impara l'errore e lo rinforza. I rimedi sono la soglia, il bilanciamento per classe, perché strada e cielo sono sempre sicuri e i pedoni quasi mai, e un insegnante stabile."
+},
+{
+"a": "A ogni passo l'insegnante si sposta solo",
+"b": 80,
+"t": "L'insegnante stabile è il mean teacher: l'insegnante è la media mobile dello studente. A ogni passo si sposta solo di un millesimo verso lo studente, quindi segue i miglioramenti ma ignora le oscillazioni. È lo stesso trucco di DINO."
+},
+{
+"a": "A ogni passo l'insegnante si sposta solo",
+"b": 80,
+"t": "Facciamo un conto. Se l'insegnante ha un peso a 1 e lo studente salta a 2, con decadimento zero virgola novantanove l'insegnante passa a uno virgola zero uno. Ci vogliono decine di passi coerenti perché l'insegnante si sposti davvero. Uno scatto isolato dello studente quasi non lo tocca."
+},
+{
+"a": "Senza sorgente, o al volo. Se i dati del",
+"b": 81,
+"t": "E se i dati della sorgente non ci sono più? Un metodo, SHOT, congela il classificatore e adatta solo l'estrattore. Un altro, TENT, si adatta durante l'uso, minimizzando l'entropia delle previsioni e toccando solo i parametri delle normalizzazioni."
+},
+{
+"a": "Entropia con due classi: 0,69 per (0,5; ",
+"b": 82,
+"t": "L'entropia misura l'incertezza. In figura, con due classi, vale zero virgola sessantanove per una previsione cinquanta e cinquanta, zero virgola trentatré per novanta e dieci, zero per una previsione certa."
+},
+{
+"a": "Minimizzare l'entropia aiuta solo se le ",
+"b": 83,
+"t": "Minimizzarla spinge le previsioni verso la certezza. Aiuta solo se sono già quasi giuste, altrimenti le rende sbagliate con sicurezza. Per questo si toccano pochissimi parametri."
+},
+{
+"a": "Il punto Self-training: l'insegnante eti",
+"b": 84,
+"t": "Da portare a casa: l'insegnante etichetta il bersaglio, si tengono le previsioni sicure, e il mean teacher tiene stabile l'insegnante."
+},
+{
+"a": "9. Come sono addestrati i foundation mod",
+"b": 85,
+"t": "Chiudiamo con il modo in cui tutto questo si combina nei grandi modelli di oggi."
+},
+{
+"a": "Il problema. Un modello che stimi la pro",
+"b": 86,
+"t": "Vogliamo un modello che stimi la profondità di qualunque foto. Il reale etichettato ha profondità grossolane e piene di buchi. Il sintetico è perfetto ma poco vario, e ha il gap."
+},
+{
+"a": "Dalla slide 51: il sintetico è preciso m",
+"b": 88,
+"t": "Depth Anything V2 usa le due cose in sequenza. Guarda la figura da sinistra a destra. Le immagini sintetiche sono precise ma con i difetti segnati in rosso. Addestrano un insegnante grande. L'insegnante etichetta immagini reali. E le reali pseudo etichettate, a destra, addestrano lo studente."
+},
+{
+"a": "Un insegnante grande impara la profondit",
+"b": 89,
+"t": "I numeri: 595 mila immagini sintetiche per l'insegnante, 62 milioni di immagini reali pseudo etichettate per lo studente."
+},
+{
+"a": "Il sintetico porta la precisione, il rea",
+"b": 90,
+"t": "Il sintetico porta la precisione, il reale la varietà, e nessun pixel è annotato a mano. Una sottigliezza: il modello generale prevede una profondità relativa, perché da una sola foto la scala assoluta è ambigua. Un modellino vicino e una casa lontana possono dare la stessa immagine."
+},
+{
+"a": "Per usare una mappa di profondità in 3D ",
+"b": 91,
+"t": "Per usare la profondità in tre di si retroproietta: si toglie il centro dell'immagine, si divide per la focale e si moltiplica per la profondità. Con focale 500 e un pixel 100 a destra del centro a 2 metri, il punto è 40 centimetri a destra."
+},
+{
+"a": "La stessa ricetta torna negli altri mode",
+"b": 92,
+"t": "La stessa ricetta torna altrove: un modello stereo addestrato su un milione di coppie sintetiche, un modello che ricostruisce camere e geometria da molte foto in un colpo solo, e SAM, dove è il modello stesso a produrre le maschere per il modello successivo."
+},
+{
+"a": "La stessa ricetta torna negli altri mode",
+"b": 92,
+"t": "Nota il filo comune di questi modelli. Nessuno è addestrato solo su dati veri annotati a mano. Il rendering dà precisione e geometria coerente, le pseudo etichette estendono la supervisione a enormi collezioni di immagini vere. E si valutano sempre su dataset veri tenuti da parte, mai visti in addestramento."
+},
+{
+"a": "Il punto Sintetico per la precisione, re",
+"b": 93,
+"t": "Da portare a casa: sintetico per la precisione, reale per la varietà, pseudo etichette per collegarli."
+},
+{
+"a": "Il riassunto in 10 righe",
+"b": 94,
+"t": "Riassumiamo. Il sintetico dà etichette esatte e gratis, ma introduce il domain gap. Frattali e contorni preaddestrano senza foto. Il renderer produce le etichette geometriche come sottoprodotto."
+},
+{
+"a": "Un generatore conosce la scena, quindi d",
+"b": 95,
+"t": "Per ridurre il gap: rendere la sorgente variabilissima, scambiare l'ampiezza di Fourier, allineare le feature con un avversario, e soprattutto imparare dal bersaglio con pseudo etichette. È la ricetta dei modelli geometrici di oggi."
+},
+{
+"a": "Verifica di aver capito",
+"b": 96,
+"t": "Ora verifichiamo. Per ogni domanda, metti in pausa e prova a rispondere ad alta voce."
+},
+{
+"a": "1. Perché per la profondità e il flusso ",
+"b": 97,
+"t": "Prima: perché per profondità e flusso il sintetico è quasi obbligatorio, e per la classificazione no? Metti in pausa. Perché profondità e flusso servono per ogni pixel e con precisione, e nessuno li sa annotare. Un'etichetta di classe invece la dà un umano in un secondo."
+},
+{
+"a": "2. Cosa vuol dire covariate shift? Fai u",
+"b": 98,
+"t": "Seconda: cos'è il covariate shift, e quando l'ipotesi è falsa? Metti in pausa. Cambia l'aspetto delle immagini ma non la regola che le etichetta. È falsa se la stessa immagine va etichettata in modo diverso nei due domini, come papillon cane e papillon farfalla."
+},
+{
+"a": "3. Rifinendo un ViT su ImageNet-1k, part",
+"b": 99,
+"t": "Terza: i contorni battono ImageNet ventuno mila come preaddestramento. Le foto vere non servono? Metti in pausa. Servono eccome: il fine tuning usa comunque ImageNet vero. Si sostituisce solo il punto di partenza."
+},
+{
+"a": "4. In FDA, perché si tiene la fase della",
+"b": 100,
+"t": "Quarta: in FDA perché si tiene la fase della sorgente, e cosa succede con un quadrato troppo grande? Metti in pausa. La fase porta la struttura, quindi le etichette restano valide. Con un quadrato grande si copiano frequenze che non sono solo stile, e compaiono artefatti."
+},
+{
+"a": "5. Un pixel ha previsione (0,7; 0,2; 0,1",
+"b": 101,
+"t": "Quinta: un pixel con confidenza zero virgola sette e uno con zero virgola novantacinque, soglia zero virgola nove. Quali entrano? Metti in pausa. Solo il secondo. E il rischio è imparare un errore sicuro dell'insegnante."
+},
+{
+"a": "6. Perché Depth Anything V2 non si addes",
+"b": 102,
+"t": "Sesta: perché Depth Anything non si addestra solo sul sintetico? Metti in pausa. Perché il sintetico è poco vario e ha il gap. Pseudo etichettando milioni di foto vere si ottengono etichette quasi altrettanto precise sulla distribuzione giusta."
+},
+{
+"a": "Come proseguire",
+"b": 103,
+"t": "Per continuare, leggi i capitoli del libro sullo spostamento di distribuzione, sulla data augmentation e i paragrafi sulla domain adaptation. Poi ripassa con le schede, slide per slide."
+}
+]
+}

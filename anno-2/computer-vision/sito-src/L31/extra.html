@@ -1,0 +1,80 @@
+<div class="sec" id="l31-libro"><h2>Studia dal libro</h2><span>Il visionbook non ha un capitolo su calibrazione e OOD; Prince copre la parte probabilistica (verosimiglianza, ensemble, bayesiano, flussi normalizzanti); circa 45 minuti. I metodi della lezione si studiano dagli articoli e dal tutorial di ICCV 2023</span></div>
+<div class="guide">
+  <div class="card">
+    <h3>Cosa leggere, in ordine</h3>
+    <div class="meta">Prince, <i>Understanding Deep Learning</i>, nella cartella materiale; Torralba, Isola, Freeman, <i>Foundations of Computer Vision</i>, gratis online</div>
+    <ol>
+      <li>Prince, cap. 5, § 5.5 (cross-entropy multiclasse come log-verosimiglianza negativa). Slide 12–13. Dieci minuti.</li>
+      <li>Prince, cap. 9, § 9.3.2 (ensembling), § 9.3.3 (dropout), § 9.3.5 (inferenza bayesiana), e le note del capitolo su ensemble e calibrazione. Slide 17–18. Quindici minuti.</li>
+      <li>Prince, cap. 16 (normalizing flows), solo l'idea della verosimiglianza esatta e delle applicazioni. Slide 19. Dieci minuti.</li>
+      <li>Visionbook: <a href="https://visionbook.mit.edu/bias_and_shift.html" target="_blank">cap. 35</a> § 35.2 (generalizzazione fuori distribuzione), <a href="https://visionbook.mit.edu/neural_nets.html" target="_blank">cap. 12</a> (softmax con temperatura nello strato d'uscita), <a href="https://visionbook.mit.edu/representation_learning.html" target="_blank">cap. 30</a> § 30.10 (contrastive e triplet loss con margine, slide 30, 53, 55), <a href="https://visionbook.mit.edu/VLMs.html" target="_blank">cap. 51</a> § 51.3 (zero-shot con CLIP, slide 47).</li>
+    </ol>
+    <p><b>Solo negli articoli</b>: Guo et al. 2017 (calibrazione e temperature scaling), Ovadia et al. 2019 (calibrazione sotto shift), Hein et al. 2019 (reti ReLU sicure lontano dai dati), Lakshminarayanan et al. 2017 (deep ensembles), Nalisnick et al. 2019 (modelli generativi e OOD), Hendrycks e Gimpel 2017 (MSP), Liang et al. 2018 (ODIN, tabella della slide 27), Lee et al. 2018 (Mahalanobis), Sun et al. 2021 e 2022 (ReAct, KNN), Hendrycks et al. 2019 (Outlier Exposure), Scheirer et al. 2013 (open space risk), Dhamija et al. 2018 (Objectosphere), Bendale e Boult 2016 (OpenMax), Vaze et al. 2022, Joseph et al. 2021 (ORE), Deng et al. 2019 (ArcFace, arXiv 1801.07698). Rassegna: J. Yang et al., «Generalized Out-of-Distribution Detection: A Survey», IJCV 2024.</p>
+  </div>
+
+  <div class="card">
+    <h3>Le idee centrali</h3>
+    <div class="meta">Da saper ricostruire senza slide</div>
+    <p><b>1 · Tre domande diverse.</b> Accuratezza (l'argmax è giusto?), calibrazione (0,9 vuol dire 90%?), OOD detection (l'input viene dalla distribuzione di training?). Sono indipendenti: un modello può fare bene una e male le altre.</p>
+    <p><b>2 · Perché le reti sono sovraconfidenti.</b> Dopo che l'accuratezza si ferma, la NLL continua a scendere gonfiando i logit; e nelle regioni lineari illimitate delle reti ReLU i logit crescono allontanandosi dai dati. Rimedio economico: temperature scaling (accuratezza invariata). Rimedio robusto: ensemble.</p>
+    <p><b>3 · Un punteggio e una soglia.</b> OOD detection = s(x) più una soglia δ scelta per accettare il 95% degli ID. Punteggi sui logit (MSP, max logit, ODIN, energy) o sulle feature (Mahalanobis, KNN, ReAct); oppure si cambia il training (Outlier Exposure). Si valuta con AUROC e FPR@95TPR, attenti agli iperparametri scelti vedendo l'OOD.</p>
+    <p><b>4 · Lo spazio aperto.</b> Un classificatore etichetta tutto lo spazio, anche lontano dai dati. Si limita lo spazio con distanze (OpenMax, KNN, Mahalanobis) o insegnando a rifiutare le known unknowns (Objectosphere, Outlier Exposure); e un classificatore chiuso ben addestrato è già una baseline forte.</p>
+    <p><b>5 · Volti: metric learning con margine angolare.</b> Le identità di test non sono quelle di training: si impara un embedding normalizzato, si butta lo strato di classificazione, si decide con similarità coseno e soglia. ArcFace somma un margine m all'angolo della classe giusta: separazione geodetica costante.</p>
+  </div>
+
+  <div class="card">
+    <h3>Notazione e dettagli che confondono</h3>
+    <ul>
+      <li>ID = in-distribution, OOD = out-of-distribution; TPR = frazione di ID accettati, FPR = frazione di OOD accettati.</li>
+      <li>La temperatura compare due volte con scopi opposti: nel temperature scaling (T scelto per calibrare, di solito T &gt; 1) e in ODIN (T = 1000, non per calibrare ma per separare ID e OOD).</li>
+      <li>In ODIN il passo è x̃ = x − ε sign(−∇ log S): è un FGSM che <b>aumenta</b> la confidenza invece di diminuirla.</li>
+      <li>In ArcFace θ<sub>j</sub> è l'angolo fra la feature e il vettore di pesi W<sub>j</sub> (il «centro» della classe), s è la scala, m il margine in radianti.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="sec" id="l31-guida"><h2>Guida allo studio</h2><span>circa 2 ore e mezza: dispensa, schede, conti a mano, domande</span></div>
+<div class="guide">
+  <div class="card">
+    <h3>Blocco 1 · Calibrazione e incertezza (50 minuti)</h3>
+    <div class="meta">Slide 5–20 · dispensa sezioni 1–3</div>
+    <ul>
+      <li>Distingui covariate e semantic shift, near e far OOD, aleatoria ed epistemica, con un esempio ciascuno.</li>
+      <li>Calcola un ECE con tre gruppi; calcola NLL e Brier per una previsione giusta e una sbagliata sicura.</li>
+      <li>Applica la temperatura T = 2 ai logit (2, 1, 0) e spiega perché l'accuratezza non cambia.</li>
+      <li>Spiega con f(x + αu) = f(x) + αWu perché una rete ReLU è sicura lontano dai dati.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Blocco 2 · OOD detection (45 minuti)</h3>
+    <div class="meta">Slide 22–33 · dispensa sezioni 4–5</div>
+    <ul>
+      <li>Disegna gli istogrammi ID/OOD, la soglia al 95% e la curva ROC; spiega AUROC e FPR@95TPR.</li>
+      <li>Mostra con due vettori di logit che la MSP non vede la grandezza e il max logit sì.</li>
+      <li>Scrivi ODIN (temperatura e perturbazione) e spiega il segno del passo.</li>
+      <li>Scrivi Mahalanobis, KNN, ReAct e Outlier Exposure; compila a memoria la tabella della slide 33.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Blocco 3 · Open world e volti (50 minuti)</h3>
+    <div class="meta">Slide 35–59 · dispensa sezioni 6–8</div>
+    <ul>
+      <li>Spiega l'open space risk con la figura della 1-vs-set machine.</li>
+      <li>Objectosphere contro OpenMax: con e senza known unknowns.</li>
+      <li>Scrivi la NormFace e la ArcFace partendo dalla cross-entropy; calcola il logit bersaglio con θ = 30° e m = 0,5.</li>
+      <li>Spiega la pipeline di riconoscimento facciale al test e perché si butta lo strato di classificazione.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Domande tipo orale</h3>
+    <div class="meta">Prova a rispondere ad alta voce, poi apri la traccia</div>
+    <details><summary>Cosa vuol dire che un modello è calibrato? Come si misura e come si corregge?</summary><p>ℙ(ŷ = y | p̂ = p) = p: fra le previsioni date con confidenza p, una frazione p è giusta. Si misura con il diagramma di affidabilità (accuratezza contro confidenza per gruppi) e con l'ECE, la media pesata delle distanze dalla diagonale; insieme a NLL e Brier, che sono regole proprie. Si corregge dopo l'addestramento con il temperature scaling: un solo T scelto minimizzando la NLL sul validation, che non cambia l'argmax. Sotto shift serve di più: gli ensemble sono i più robusti.</p></details>
+    <details><summary>Perché le reti profonde sono sovraconfidenti, anche lontano dai dati?</summary><p>Due ragioni. In addestramento, dopo che l'accuratezza si ferma, la NLL scende ancora facendo crescere i logit, quindi le probabilità si avvicinano a 1. Lontano dai dati: una rete ReLU è lineare a tratti e alcune regioni sono illimitate; lungo una direzione u i logit crescono come αWu, quindi la softmax tende a 1. Anche un input completamente diverso dal training riceve una classe con alta confidenza.</p></details>
+    <details><summary>Incertezza aleatoria ed epistemica: differenza, e quale serve per l'OOD?</summary><p>Aleatoria: rumore intrinseco dei dati (sfocatura, ambiguità), non si riduce con più dati. Epistemica: ignoranza del modello dove ha pochi dati, si riduce con più dati. Gli OOD sono il caso estremo di epistemica. La softmax le mescola; ensemble e MC dropout stimano l'epistemica attraverso il disaccordo fra modelli.</p></details>
+    <details><summary>Come si valuta un detector OOD? Cosa misura FPR@95TPR e perché bisogna stare attenti agli iperparametri?</summary><p>Con un punteggio s(x) e una soglia: AUROC (probabilità che un ID abbia punteggio più alto di un OOD) e FPR@95TPR (frazione di OOD accettati quando si accetta il 95% degli ID). Se T, ε, δ sono scelti su un validation con lo stesso tipo di OOD del test, i risultati sono gonfiati: nella realtà non si sa quale OOD arriverà. Meglio scegliere solo sugli ID.</p></details>
+    <details><summary>Spiega ODIN.</summary><p>Due trucchi sulla MSP. Temperatura grande (T = 1000): la confidenza dipende da quanto il logit massimo domina, e questo separa meglio ID e OOD. Perturbazione dell'input: x̃ = x − ε sign(−∇<sub>x</sub> log S<sub>ŷ</sub>(x; T)), un passo che aumenta la confidenza; gli ID rispondono di più (gradiente più grande), quindi la distanza cresce. Costo: un passaggio avanti e indietro in più. Con CIFAR-10 e TinyImageNet, FPR95 da 34,7% a 4,3%.</p></details>
+    <details><summary>Metodi nello spazio delle feature: Mahalanobis, KNN, ReAct.</summary><p>Mahalanobis: gaussiane per classe con covarianza condivisa sulle feature del penultimo strato, punteggio = −distanza di Mahalanobis dalla classe più vicina; pesa meno le direzioni in cui i dati variano molto. KNN: feature normalizzate, punteggio = −distanza dal k-esimo vicino di training; nessuna ipotesi gaussiana, ottimo con feature contrastive. ReAct: si tagliano le attivazioni al 90° percentile degli ID, perché gli OOD producono attivazioni enormi in poche unità, poi energy score.</p></details>
+    <details><summary>Cos'è l'open space risk e come lo limitano Objectosphere e OpenMax?</summary><p>È la parte di spazio etichettata come una classe ma lontana da qualunque dato: un classificatore lineare dà a «cane» un semispazio intero. Objectosphere (con known unknowns): le feature dei noti devono avere norma almeno ξ, quelle degli sconosciuti di training norma vicina a 0; al test una norma piccola segnala un ignoto. OpenMax (senza known unknowns): per ogni classe si modella con una Weibull la coda delle distanze dal vettore medio delle attivazioni, e si sposta probabilità verso una classe «sconosciuta» quando un input è troppo lontano.</p></details>
+    <details><summary>Perché il riconoscimento facciale è un problema open set e come lo risolve ArcFace?</summary><p>Le persone al test non sono quelle del training: ogni identità è una classe sconosciuta, e se ne aggiungono continuamente. Si impara un embedding normalizzato in cui la stessa persona è vicina e persone diverse lontane, si butta lo strato di classificazione e si decide con similarità coseno e soglia. ArcFace: pesi e feature normalizzati, logit s cos θ<sub>j</sub>, e per la classe giusta cos(θ<sub>y</sub> + m); il margine additivo sull'angolo impone un'intercapedine geodetica costante fra le classi, rendendole compatte. Limite: una soglia unica dà errori diversi per gruppi diversi, che è di nuovo un problema di calibrazione.</p></details>
+  </div>
+</div>
